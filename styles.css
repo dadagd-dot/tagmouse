@@ -1,0 +1,162 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #f4f4f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a1f 0%, #050505 100%);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: crosshair;
+}
+
+.quote-container {
+    width: 90%;
+    max-width: 1400px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+    perspective: 1000px;
+}
+
+.quote-word {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    display: inline-block;
+    margin-right: 0.25em;
+    opacity: 0;
+    transform: translateY(60px) rotateX(-40deg);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+}
+
+/* Specific highlight for some words */
+.quote-word:nth-child(3n) {
+    font-style: italic;
+    color: #ffcc00;
+    font-weight: 400;
+}
+
+.quote-word.show {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+}
+
+.quote-word.hide {
+    opacity: 0;
+    transform: translateY(-60px) rotateX(40deg);
+}
+
+.stickers-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.sticker {
+    position: absolute;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+    color: #111;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    transition: opacity 0.2s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    will-change: transform, opacity;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    text-transform: uppercase;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+
+/* Shape variants */
+.sticker.shape-pill {
+    padding: 1.2rem 2.2rem;
+    border-radius: 60px;
+    white-space: nowrap;
+}
+
+.sticker.shape-rect {
+    padding: 1.2rem 1.8rem;
+    border-radius: 16px;
+}
+
+.sticker.shape-circle {
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    padding: 1rem;
+}
+
+.sticker.shape-badge {
+    width: 10rem;
+    height: 10rem;
+    clip-path: polygon(
+        50% 0%, 61% 11%, 77% 9%, 81% 24%, 96% 31%, 
+        88% 46%, 96% 61%, 81% 68%, 77% 83%, 61% 81%, 
+        50% 92%, 39% 81%, 23% 83%, 19% 68%, 4% 61%, 
+        12% 46%, 4% 31%, 19% 24%, 23% 9%, 39% 11%
+    );
+    padding: 1.5rem;
+}
+
+.sticker.appear {
+    opacity: 1;
+    /* Rotation is handled by custom properties in JS */
+    transform: translate(-50%, -50%) scale(1) rotate(var(--rot));
+}
+
+.sticker.fade-out {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 30px)) scale(0.8) rotate(calc(var(--rot) * 1.5));
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Translation text styles */
+.translation-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    will-change: transform, opacity;
+}
+
+.translation-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.translation-text.hide {
+    opacity: 0;
+    transform: translateY(-20px);
+}
